@@ -1,278 +1,290 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شهداء ومجاهدو ولاية لعصابة - المقاومة ضد المستعمر الفرنسي</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #006233 0%, #d21020 100%);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .header::before {
-            content: "⚔️";
-            font-size: 4rem;
-            position: absolute;
-            opacity: 0.1;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-        
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            position: relative;
-        }
-        
-        .header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            position: relative;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        .hero {
-            background: url('https://via.placeholder.com/1200x400') no-repeat center center;
-            background-size: cover;
-            height: 400px;
-            position: relative;
-            margin: 2rem 0;
-        }
-        
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-        }
-        
-        .hero-text {
-            max-width: 800px;
-            padding: 2rem;
-        }
-        
-        .mujahideen-section {
-            background: white;
-            padding: 3rem 0;
-            margin: 2rem 0;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .section-title {
-            text-align: center;
-            color: #006233;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            border-bottom: 3px solid #d21020;
-            padding-bottom: 1rem;
-            display: inline-block;
-        }
-        
-        .mujahid-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .mujahid-card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 1.5rem;
-            text-align: center;
-            border: 2px solid #006233;
-            transition: transform 0.3s ease;
-        }
-        
-        .mujahid-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-        
-        .mujahid-card h3 {
-            color: #d21020;
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
-        }
-        
-        .mujahid-card p {
-            color: #555;
-            text-align: justify;
-        }
-        
-        .ajmar-family {
-            background: linear-gradient(135deg, #006233 0%, #004321 100%);
-            color: white;
-            padding: 3rem 0;
-            margin: 2rem 0;
-            border-radius: 10px;
-        }
-        
-        .ajmar-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        .symbols-section {
-            background: white;
-            padding: 3rem 0;
-            text-align: center;
-        }
-        
-        .symbols-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .symbol {
-            padding: 1rem;
-        }
-        
-        .symbol i {
-            font-size: 3rem;
-            color: #d21020;
-            margin-bottom: 1rem;
-        }
-        
-        .footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: 3rem;
-        }
-        
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-            
-            .mujahid-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="header">
-        <div class="container">
-            <h1>⚔️ رجال المقاومة في ولاية لعصابة ⚔️</h1>
-            <p>أبطال الجهاد ضد المستعمر الفرنسي في موريتانيا</p>
-        </div>
-    </header>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),x=$('cv').getContext('2d'),say=m=>$('st').textContent=m,pad=n=>String(n).padStart(3,'0'),sleep=m=>new Promise(r=>setTimeout(r,m));
+let db;const open=()=>db||(db=new Promise((o,n)=>{const q=indexedDB.open('quran_v3',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>o(q.result);q.onerror=()=>n(q.error)}));
+const tx=async(m,f)=>{const d=await open();return new Promise((o,n)=>{const q=f(d.transaction('f',m).objectStore('f'));q.onsuccess=()=>o(q.result);q.onerror=()=>n(q.error)})};
+async function get(u){let b;try{b=await tx('readonly',s=>s.get(u))}catch(e){}if(b)return b;for(let n=0;n<3&&!b;n++){try{const r=await fetch(u);if(r.ok)b=await r.blob()}catch(e){}if(!b)await sleep(800)}if(!b)throw new Error('تعذر التنزيل. اضغط مرة أخرى ليكمل من حيث توقف');try{await tx('readwrite',s=>s.put(b,u))}catch(e){}return b}
+const json=async u=>JSON.parse(await(await get(u)).text()).data;
+const REC=[["Alafasy_128kbps","مشاري العفاسي"],["MaherAlMuaiqly128kbps","ماهر المعيقلي"],["Abdul_Basit_Murattal_192kbps","عبد الباسط (مرتل)"],["Abdul_Basit_Mujawwad_128kbps","عبد الباسط (مجود)"],["Husary_128kbps","الحصري"],["Minshawy_Murattal_128kbps","المنشاوي (مرتل)"],["Minshawy_Mujawwad_192kbps","المنشاوي (مجود)"],["mahmoud_ali_al_banna_32kbps","محمود علي البنا"],["Mustafa_Ismail_48kbps","مصطفى إسماعيل"],["Mohammad_al_Tablaway_128kbps","الطبلاوي"],["Abdurrahmaan_As-Sudais_192kbps","السديس"],["Saood_ash-Shuraym_128kbps","سعود الشريم"],["Yasser_Ad-Dussary_128kbps","ياسر الدوسري"],["Nasser_Alqatami_128kbps","ناصر القطامي"],["Abu_Bakr_Ash-Shaatree_128kbps","أبو بكر الشاطري"],["Ghamadi_40kbps","سعد الغامدي"],["Hudhaify_128kbps","الحذيفي"],["Muhammad_Ayyoub_128kbps","محمد أيوب"],["Fares_Abbad_64kbps","فارس عباد"],["Hani_Rifai_192kbps","هاني الرفاعي"]];
+REC.forEach(r=>$('rc').add(new Option(r[1],r[0])));
+let S=[],imgs=[];
+json('https://api.alquran.cloud/v1/surah').then(d=>{S=d;d.forEach(s=>$('su').add(new Option(s.number+'. '+s.name,s.number)));say('اختر ثم اضغط')}).catch(e=>say(e.message));
+$('su').onchange=()=>{$('fr').value=1;$('to').value=Math.min(5,S[$('su').value-1].numberOfAyahs)};
+$('im').onchange=async e=>{imgs=await Promise.all([...e.target.files].map(f=>new Promise(o=>{const i=new Image();i.onload=()=>o(i);i.src=URL.createObjectURL(f)})))};
+function pick(max){const s=+$('su').value,n=S[s-1].numberOfAyahs,f=Math.min(n,Math.max(1,+$('fr').value||1)),t=Math.min(n,f+max-1,Math.max(f,+$('to').value||n));const list=[];
+ if(f===1&&s!==1&&s!==9)list.push({s:1,a:1,bas:1});for(let a=f;a<=t;a++)list.push({s,a});return{s,f,t,list,name:S[s-1].name}}
+const LIGHT={'Alafasy_128kbps':'Alafasy_64kbps','Abdul_Basit_Murattal_192kbps':'Abdul_Basit_Murattal_64kbps','Husary_128kbps':'Husary_64kbps','Abdurrahmaan_As-Sudais_192kbps':'Abdurrahmaan_As-Sudais_64kbps','Saood_ash-Shuraym_128kbps':'Saood_ash-Shuraym_64kbps','Hudhaify_128kbps':'Hudhaify_64kbps'};
+const folder=n=>n>50&&LIGHT[$('rc').value]||$('rc').value;
+function give(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a'),p=document.createElement(blob.type.startsWith('audio')?'audio':'video');a.href=u;a.download=name;a.textContent='⬇️ حفظ '+name;p.src=u;p.controls=true;$('out').replaceChildren(a,p);say('✅ جاهز')}
+async function run(f){if(!S.length)return;$('au').disabled=$('vd').disabled=true;try{await f()}catch(e){say('❌ '+e.message)}$('au').disabled=$('vd').disabled=false}
 
-    <div class="container">
-        <div class="hero">
-            <div class="hero-overlay">
-                <div class="hero-text">
-                    <h2>شهداء الحرية والكرامة</h2>
-                    <p>أبطال ضحوا بأرواحهم دفاعاً عن أرض لعصابة وشعب موريتانيا</p>
-                </div>
-            </div>
-        </div>
+async function download(list){const F=folder(list.length),out=[];let i=0,d=0;await Promise.all(Array.from({length:16}).map(async()=>{while(i<list.length){const j=i++;out[j]=await get(`https://everyayah.com/data/${F}/${pad(list[j].s)}${pad(list[j].a)}.mp3`);say(`⬇️ ${++d} من ${list.length}`)}}));return out}
 
-        <section class="mujahideen-section">
-            <div class="container">
-                <h2 class="section-title">أبرز مجاهدي المقاومة</h2>
-                <div class="mujahid-grid">
-                    <div class="mujahid-card">
-                        <h3>بكار ولد أسويد أحمد</h3>
-                        <p>من أبرز قادة المقاومة في ولاية لعصابة، قاد عدة معارك بطولية ضد القوات الفرنسية وكان رمزاً من رموز الصمود والتحدي في وجه المستعمر.</p>
-                    </div>
-                    
-                    <div class="mujahid-card">
-                        <h3>بناهي ولد سيدي ولد محمد الراظي</h3>
-                        <p>مجاهد شجاع شارك في العديد من المعارك واشتهر بخططه الحربية الذكية وتنظيمه للعمليات ضد القوات الفرنسية.</p>
-                    </div>
-                    
-                    <div class="mujahid-card">
-                        <h3>المختار ولد أحمد ولد المختار ولد محمد شين</h3>
-                        <p>قائد ميداني بارز، تميز بشجاعته النادرة وقدرته على تحفيز المجاهدين وتحقيق انتصارات مهمة ضد المستعمر.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+$('au').onclick=()=>run(async()=>{const q=pick(300);const parts=[];for(const f of await download(q.list))parts.push(clean(await f.arrayBuffer()));const who=$('rc').selectedOptions[0].text,title=`${q.name} (${q.f}-${q.t}) — أجه آجمار`;
+ parts.unshift(id3({TIT2:title,TPE1:who+' — Aja Ajmar',TALB:'أجه آجمار - Aja Ajmar'}));give(new Blob(parts,{type:'audio/mpeg'}),`Aja_Ajmar_${q.name}_${q.f}-${q.t}_${who}.mp3`)});
 
-        <section class="ajmar-family">
-            <div class="container">
-                <div class="ajmar-content">
-                    <h2>عائلة أهل آجمار - كيفة</h2>
-                    <h3>البطل حمادي ولد محمد ولد أعميرة ولد آجمار السيكري</h3>
-                    <p>ينحدر البطل حمادي من عائلة أهل آجمار العريقة في كيفة، والتي اشتهرت بتاريخها النضالي الطويل ضد المستعمر الفرنسي. كان حمادي قائداً شجاعاً وقائداً ميدانياً بارزاً في معارك المقاومة، حيث ورث حب الوطن والكرامة عن أجداده.</p>
-                    <p>قاد البطل حمادي عدة عمليات ناجحة ضد القوات الفرنسية، مستخدماً معرفته العميقة بجغرافية المنطقة وتكتيكات الحرب الصحراوية. كان رمزاً للصمود والإصرار في وجه المستعمر، وورث أبناؤه من بعده روح المقاومة والدفاع عن الأرض والعرض.</p>
-                </div>
-            </div>
-        </section>
+// ===== تقدير حجم الخط (بدل حلقة القياس) =====
+function estimateFontSize(text){
+  const len=text.length;
+  if(len<60)return 110;
+  if(len<120)return 85;
+  if(len<200)return 65;
+  if(len<320)return 50;
+  if(len<500)return 38;
+  return 28;
+}
 
-        <section class="symbols-section">
-            <div class="container">
-                <h2 class="section-title">رموز المقاومة والجهاد</h2>
-                <div class="symbols-grid">
-                    <div class="symbol">
-                        <div>⚔️</div>
-                        <h3>سيوف المقاومة</h3>
-                        <p>رمز القوة والإرادة في مواجهة المستعمر</p>
-                    </div>
-                    <div class="symbol">
-                        <div>🛡️</div>
-                        <h3>درع الصمود</h3>
-                        <p>الحماية والدفاع عن الأرض والعرض</p>
-                    </div>
-                    <div class="symbol">
-                        <div>🏜️</div>
-                        <h3>صحراء لعصابة</h3>
-                        <p>مسرح المعارك والانتصارات</p>
-                    </div>
-                    <div class="symbol">
-                        <div>🎖️</div>
-                        <h3>وسام الشجاعة</h3>
-                        <p>تقديراً لبسالة المجاهدين</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
+function draw(q,item,text,k,reciterName){
+  const H=$('cv').height,g=x.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#04211a');g.addColorStop(1,'#0c4a39');
+  x.fillStyle=g;x.fillRect(0,0,720,H);
+  
+  if(imgs.length){
+    const m=imgs[k%imgs.length],put=c=>x.drawImage(m,(720-m.width*c)/2,(H-m.height*c)/2,m.width*c,m.height*c);
+    x.filter='blur(24px)';put(Math.max(720/m.width,H/m.height)*1.1);
+    x.filter='none';put(Math.min(720/m.width,H/m.height));
+    x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,0,720,H);
+  }
+  
+  x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+  x.shadowColor='#000';x.shadowBlur=12;x.fillStyle='#ffd970';x.font='700 40px Amiri';
+  x.fillText(q.name,360,55);
+  
+  const room=H-300;
+  let size=estimateFontSize(text),L,lh;
+  
+  // محاولة واحدة بحجم تقديري + تراجع إن تجاوز
+  do{
+    x.font=size+'px "Amiri Quran",Amiri';
+    L=[''];
+    text.split(' ').forEach(w=>{
+      const t=(L[L.length-1]+' '+w).trim();
+      if(x.measureText(t).width>680&&L[L.length-1])L.push(w);
+      else L[L.length-1]=t;
+    });
+    lh=size*1.85;
+    if(L.length*lh>room||L.some(l=>x.measureText(l).width>690))size-=8;
+    else break;
+  }while(size>18);
+  
+  x.fillStyle='#fff';
+  L.forEach((l,i)=>x.fillText(l,360,100+room/2+(i-(L.length-1)/2)*lh));
+  x.fillStyle='#ffd970';
+  if(!item.bas){x.font='700 34px Amiri';x.fillText('﴿ '+item.a.toLocaleString('ar-EG')+' ﴾',360,H-170)}
+  x.font='700 34px Amiri';x.fillText('بصوت القارئ '+reciterName,360,H-105);
+  x.fillStyle='#fff';x.font='700 38px Amiri';x.fillText('أجه آجمار',360,H-48);
+  x.shadowBlur=0;
+}
 
-    <footer class="footer">
-        <div class="container">
-            <p>© 2024 موقع رجال المقاومة في ولاية لعصة - جميع الحقوق محفوظة</p>
-            <p>تخليداً لذكرى شهداء ومجاهدي موريتانيا الأبرار</p>
-        </div>
-    </footer>
-</body>
-</html>
+function clean(ab){let b=new Uint8Array(ab);if(b[0]===73&&b[1]===68&&b[2]===51)b=b.subarray(10+((b[6]&127)<<21|(b[7]&127)<<14|(b[8]&127)<<7|(b[9]&127)));
+ if(b.length>128&&b[b.length-128]===84&&b[b.length-127]===65&&b[b.length-126]===71)b=b.subarray(0,b.length-128);
+ if(b[0]===255){const v=((b[1]>>3)&3)===3,br=(v?[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160])[b[2]>>4],sr=[44100,48000,32000][(b[2]>>2)&3]/(v?1:2),n=Math.floor((v?144:72)*br*1000/sr)+((b[2]>>1)&1);
+  if(/Xing|Info/.test(String.fromCharCode(...b.subarray(0,Math.min(n,200)))))b=b.subarray(n)}return b}
+function id3(o){const fr=Object.entries(o).map(([k,v])=>{const d=[1,255,254];for(const c of v){for(let i=0;i<c.length;i++){const n=c.charCodeAt(i);d.push(n&255,n>>8)}}const n=d.length;return[...[...k].map(c=>c.charCodeAt(0)),n>>>24,n>>16&255,n>>8&255,n&255,0,0,...d]}).flat(),n=fr.length;
+ return new Uint8Array([73,68,51,3,0,0,n>>21&127,n>>14&127,n>>7&127,n&127,...fr])}
+async function muxLib(){if(window.Mp4Muxer)return;const t=await(await get('https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js')).text(),s=document.createElement('script');s.textContent=t;document.head.append(s)}
+
+// ===== محرّك الفيديو المتوازي (Pipeline) =====
+$('vd').onclick = () => run(async () => {
+  if (!window.VideoEncoder || !window.AudioEncoder) throw new Error('متصفحك لا يدعم صناعة الفيديو. استعمل Chrome حديثًا');
+  await muxLib();
+  const H = +$('fm').value;
+  $('cv').height = H;
+  await document.fonts.load('40px "Amiri Quran"', 'بسم').catch(() => {});
+  const q = pick(300);
+  const F = folder(q.list.length);
+  const reciterName = $('rc').selectedOptions[0].text;
+  const N = q.list.length;
+  
+  // ---- STAGE 1: بدء التحميل المتوازي ----
+  say('🚀 بدء التحميل المتوازي...');
+  const textPromise = json(`https://api.alquran.cloud/v1/surah/${q.s}/quran-uthmani`);
+  
+  // وعود التحميل تُنشأ فورًا (كلها تبدأ بالتوازي عبر fetch)
+  const audioBlobPromises = q.list.map(item => 
+    get(`https://everyayah.com/data/${F}/${pad(item.s)}${pad(item.a)}.mp3`)
+  );
+  
+  // ---- STAGE 2: تهيئة المرمّزات ----
+  const SR = 48000;
+  let ac = { codec: 'mp4a.40.2', sampleRate: SR, numberOfChannels: 2, bitrate: N > 50 ? 96000 : 128000 };
+  let kind = 'aac';
+  if (!(await AudioEncoder.isConfigSupported(ac)).supported) {
+    ac.codec = 'opus'; kind = 'opus';
+  }
+  
+  const M = new Mp4Muxer.Muxer({
+    target: new Mp4Muxer.ArrayBufferTarget(),
+    video: { codec: 'avc', width: 720, height: H },
+    audio: { codec: kind, sampleRate: SR, numberOfChannels: 2 },
+    fastStart: 'in-memory',
+    firstTimestampBehavior: 'offset'
+  });
+  
+  let err;
+  const ve = new VideoEncoder({
+    output: (c, m) => M.addVideoChunk(c, m),
+    error: e => err = e
+  });
+  
+  // ⚡ تسريع العتاد — التحسين الأهم
+  const videoConfig = {
+    codec: 'avc1.42E01F',
+    width: 720, height: H,
+    bitrate: N > 50 ? 1_200_000 : 2_500_000,
+    framerate: 1,
+    hardwareAcceleration: 'prefer-hardware'
+  };
+  try {
+    const check = await VideoEncoder.isConfigSupported(videoConfig);
+    if (!check.supported) videoConfig.hardwareAcceleration = 'no-preference';
+  } catch (e) {}
+  ve.configure(videoConfig);
+  
+  const ae = new AudioEncoder({
+    output: (c, m) => M.addAudioChunk(c, m),
+    error: e => err = e
+  });
+  ae.configure(ac);
+  
+  // ---- STAGE 3: انتظار النص ----
+  const ar = (await textPromise).ayahs.map(a => a.text.replace(/\uFEFF/g, '').trim());
+  
+  // ---- STAGE 4: خط أنابيب فك ترميز الصوت ----
+  const dc = new OfflineAudioContext(2, 1, SR);
+  const decodeJobs = new Array(N);
+  let downloadedCount = 0, decodedCount = 0;
+  
+  const startDecode = (k) => {
+    if (decodeJobs[k]) return decodeJobs[k];
+    decodeJobs[k] = audioBlobPromises[k]
+      .then(blob => { downloadedCount++; return blob.arrayBuffer(); })
+      .then(ab => dc.decodeAudioData(ab))
+      .then(audio => { decodedCount++; return audio; });
+    return decodeJobs[k];
+  };
+  
+  const DECODE_AHEAD = 12;
+  const prefetch = (from) => {
+    for (let j = from; j < Math.min(N, from + DECODE_AHEAD); j++) {
+      startDecode(j).catch(() => {});
+    }
+  };
+  
+  // ---- STAGE 5: حلقة التصنيع الرئيسية ----
+  let T = 0, at = 0;
+  const t0 = performance.now();
+  prefetch(0);
+  
+  for (let k = 0; k < N; k++) {
+    if (err) throw err;
+    
+    const it = q.list[k];
+    const b = await startDecode(k);   // عادةً جاهز مسبقًا بفضل prefetch
+    prefetch(k + 1);                  // جهّز القادم بينما نصنع الحالي
+    
+    // نص الآية
+    let text = it.bas
+      ? 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'
+      : ar[it.a - 1];
+    if (!it.bas && it.a === 1 && q.s !== 1 && q.s !== 9) {
+      text = text.split(' ').slice(4).join(' ') || text;
+    }
+    
+    // ارسم الآية
+    draw(q, it, text, k, reciterName);
+    
+    const d = b.duration;
+    
+    // ---- إطارات الفيديو ----
+    // ⚡ إطار واحد للآيات القصيرة (< 15ث) بدل تقسيم 4ث
+    if (d <= 15) {
+      const f = new VideoFrame($('cv'), {
+        timestamp: Math.round(T * 1e6),
+        duration: Math.round(d * 1e6)
+      });
+      ve.encode(f, { keyFrame: true });
+      f.close();
+    } else {
+      for (let t = 0; t < d; t += 4) {
+        const chunk = Math.min(4, d - t);
+        const f = new VideoFrame($('cv'), {
+          timestamp: Math.round((T + t) * 1e6),
+          duration: Math.round(chunk * 1e6)
+        });
+        ve.encode(f, { keyFrame: t === 0 });
+        f.close();
+      }
+    }
+    
+    // ---- ترميز الصوت ----
+    const CHUNK = 4800;
+    const ch0 = b.getChannelData(0);
+    const ch1 = b.numberOfChannels > 1 ? b.getChannelData(1) : ch0;
+    for (let i = 0; i < b.length; i += CHUNK) {
+      const n = Math.min(CHUNK, b.length - i);
+      const data = new Float32Array(n * 2);
+      data.set(ch0.subarray(i, i + n), 0);
+      data.set(ch1.subarray(i, i + n), n);
+      const a = new AudioData({
+        format: 'f32-planar',
+        sampleRate: SR,
+        numberOfFrames: n,
+        numberOfChannels: 2,
+        timestamp: Math.round(at / SR * 1e6),
+        data
+      });
+      at += n;
+      ae.encode(a);
+      a.close();
+    }
+    
+    T += d;
+    
+    // تقدّم حقيقي
+    const elapsed = (performance.now() - t0) / 1000;
+    const rate = (k + 1) / Math.max(elapsed, 0.1);
+    const remaining = Math.max(0, (N - k - 1) / rate);
+    say(`⚡ ${k + 1}/${N} • ⬇️${downloadedCount} • 🔧${decodedCount} • ⏱️ ~${Math.round(remaining)}s`);
+    
+    // ضغط خفيف — قوائم أكبر = توقف أقل
+    while (ve.encodeQueueSize > 32 || ae.encodeQueueSize > 100) {
+      await sleep(1);
+    }
+  }
+  
+  // ---- STAGE 6: الإنهاء ----
+  await ve.flush();
+  await ae.flush();
+  ve.close();
+  ae.close();
+  if (err) throw err;
+  M.finalize();
+  
+  const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
+  give(
+    new Blob([M.target.buffer], { type: 'video/mp4' }),
+    `Aja_Ajmar_${q.name}_${q.f}-${q.t}.mp4`
+  );
+  say(`✅ جاهز في ${elapsed}s (${N} آية)`);
+});
+
+/* تنزيل مسبق في الخلفية */
+let pre;
+const ahead = () => {
+  clearTimeout(pre);
+  pre = setTimeout(async () => {
+    if (!S.length || $('au').disabled) return;
+    const R = $('rc').value, L = pick(300).list, F = folder(L.length);
+    let i = 0;
+    muxLib().catch(() => {});
+    await Promise.all([1,2,3,4].map(async () => {
+      while (i < L.length && R === $('rc').value) {
+        const c = L[i++];
+        await get(`https://everyayah.com/data/${F}/${pad(c.s)}${pad(c.a)}.mp3`).catch(() => {});
+      }
+    }));
+  }, 800);
+};
+['su','fr','to','rc'].forEach(i => $(i).addEventListener('change', ahead));
+</script>
